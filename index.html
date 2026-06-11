@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title id="siteTitle">Etayaworks Building Company | Building Dreams, Shaping Futures</title>
+  <meta name="description" content="Etayaworks Building Company – bringing the best structures from paper to the ground. Founded by Eugene Etaya. Nairobi, Kenya."/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="modal-overlay" id="adminModal">
+  <div class="modal admin-login-modal">
+    <button class="modal-close" onclick="closeAdminModal()">✕</button>
+    <div class="admin-login-logo">
+      <span class="logo-mark" id="modalLogoMark">E</span>
+      <span id="modalLogoText">Admin Portal</span>
+    </div>
+    <h2>Welcome Back</h2>
+    <p class="admin-login-sub">Sign in to manage your website content</p>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="adminUser" placeholder="admin" />
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="adminPass" placeholder="••••••••" />
+    </div>
+    <div class="admin-login-error" id="loginError">Incorrect credentials. Try again.</div>
+    <button class="btn btn-primary btn-full" onclick="doAdminLogin()">Sign In</button>
+    <p class="admin-hint">Default: admin / etaya2024</p>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close">✕</button>
+  <button class="lightbox-prev" onclick="event.stopPropagation();lightboxNav(-1)">‹</button>
+  <button class="lightbox-next" onclick="event.stopPropagation();lightboxNav(1)">›</button>
+  <div class="lightbox-inner">
+    <img id="lightboxImg" src="" alt=""/>
+    <p id="lightboxCaption"></p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#home" class="logo" id="navLogo">
+      <span class="logo-mark" id="navLogoMark">E</span>
+      <span class="logo-text" id="navLogoText">TAYAWORKS</span>
+    </a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#team">Team</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+      <li><a href="#" class="nav-admin" onclick="openAdminModal();return false;">⚙ Admin</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-video-wrap">
+    <div class="hero-gradient-bg" id="heroBg"></div>
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-eyebrow" id="heroEyebrow">Est. Nairobi · Kenya · Founded by Eugene Etaya</p>
+    <h1 class="hero-title" id="heroTitle">
+      <span class="line">From Paper</span>
+      <span class="line accent-line">To Ground.</span>
+    </h1>
+    <p class="hero-sub" id="heroSub">We don't just build structures — we materialise visions. Every beam, every wall, every skyline starts with a dream. We make it real.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Our Work</a>
+      <a href="#contact" class="btn btn-ghost">Start Your Project</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><strong id="stat1">120+</strong><span id="stat1l">Projects Built</span></div>
+    <div class="stat"><strong id="stat2">12</strong><span id="stat2l">Years Experience</span></div>
+    <div class="stat"><strong id="stat3">98%</strong><span id="stat3l">Client Satisfaction</span></div>
+    <div class="stat"><strong id="stat4">50+</strong><span id="stat4l">Skilled Professionals</span></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar" id="marqueeBar">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Residential Construction</span><span class="dot">◆</span>
+    <span>Commercial Buildings</span><span class="dot">◆</span>
+    <span>Renovation & Remodelling</span><span class="dot">◆</span>
+    <span>Architectural Design</span><span class="dot">◆</span>
+    <span>Interior Finishing</span><span class="dot">◆</span>
+    <span>Project Management</span><span class="dot">◆</span>
+    <span>Structural Engineering</span><span class="dot">◆</span>
+    <span>Landscaping</span><span class="dot">◆</span>
+    <span>Residential Construction</span><span class="dot">◆</span>
+    <span>Commercial Buildings</span><span class="dot">◆</span>
+    <span>Renovation & Remodelling</span><span class="dot">◆</span>
+    <span>Architectural Design</span><span class="dot">◆</span>
+    <span>Interior Finishing</span><span class="dot">◆</span>
+    <span>Project Management</span><span class="dot">◆</span>
+    <span>Structural Engineering</span><span class="dot">◆</span>
+    <span>Landscaping</span><span class="dot">◆</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section about">
+  <div class="container about-grid">
+    <div class="about-images">
+      <img class="about-img about-img--main reveal" id="aboutMainImg"
+        src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=700&q=80" alt="Etayaworks construction site"/>
+      <img class="about-img about-img--accent reveal delay-1" id="aboutAccentImg"
+        src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&q=80" alt="Engineer reviewing plans"/>
+      <div class="about-badge reveal delay-2">
+        <strong id="aboutBadgeNum">12</strong>
+        <span id="aboutBadgeTxt">Years of<br/>Excellence</span>
+      </div>
+    </div>
+    <div class="about-copy">
+      <p class="section-eyebrow reveal">Who We Are</p>
+      <h2 class="section-title reveal" id="aboutTitle">We Build the Dreams of a Better Future</h2>
+      <p class="reveal" id="aboutPara1">Etayaworks Building Company was founded by <strong>Eugene Etaya</strong> on a single conviction: that every client deserves to see their vision rise from a blueprint into a living, breathing structure. We combine rigorous engineering with creative craftsmanship to deliver buildings that stand the test of time.</p>
+      <p class="reveal" id="aboutPara2">Based in Nairobi, we work across Kenya — from private residences to large-scale commercial developments. Our multidisciplinary team handles everything from the first sketch to the final key handover.</p>
+      <div class="about-pillars reveal">
+        <div class="pillar">
+          <span class="pillar-icon">🏗️</span>
+          <div><strong>Precision Engineering</strong><p>Every structure is built to exceed safety codes and client expectations.</p></div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">🌱</span>
+          <div><strong>Sustainable Builds</strong><p>We prioritise eco-friendly materials and low-waste construction methods.</p></div>
+        </div>
+        <div class="pillar">
+          <span class="pillar-icon">🤝</span>
+          <div><strong>Client Partnership</strong><p>You're involved at every step — transparent timelines, clear budgets.</p></div>
+        </div>
+      </div>
+      <div class="vision-box reveal">
+        <p class="vision-label">Our Vision</p>
+        <p class="vision-text" id="visionText">"To bring out the best structure from paper to the ground — building dreams for a better future."</p>
+      </div>
+      <a href="#contact" class="btn btn-primary reveal">Work With Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section services">
+  <div class="container">
+    <p class="section-eyebrow text-center reveal">What We Do</p>
+    <h2 class="section-title text-center reveal">Full-Spectrum Construction Services</h2>
+    <p class="section-lead text-center reveal">From concept to completion — every trade, every phase, one trusted team.</p>
+    <div class="services-grid" id="servicesGrid">
+      <div class="service-card reveal">
+        <div class="service-img-wrap"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" alt="Residential"/></div>
+        <div class="service-body"><span class="service-num">01</span><h3>Residential Construction</h3><p>Bungalows, maisonettes, apartments — we build homes tailored to how you live, with quality finishes that last decades.</p><a href="#contact" class="service-link">Enquire →</a></div>
+      </div>
+      <div class="service-card reveal delay-1">
+        <div class="service-img-wrap"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="Commercial"/></div>
+        <div class="service-body"><span class="service-num">02</span><h3>Commercial Buildings</h3><p>Office blocks, retail centres, warehouses and mixed-use developments — built to perform, impress, and endure.</p><a href="#contact" class="service-link">Enquire →</a></div>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="service-img-wrap"><img src="https://images.unsplash.com/photo-1574359411659-15573a27fd0c?w=600&q=80" alt="Architecture"/></div>
+        <div class="service-body"><span class="service-num">03</span><h3>Architectural Design</h3><p>Our in-house architects translate your brief into functional, beautiful plans — then we build exactly that.</p><a href="#contact" class="service-link">Enquire →</a></div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-img-wrap"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Renovation"/></div>
+        <div class="service-body"><span class="service-num">04</span><h3>Renovation & Remodelling</h3><p>Breathe new life into old structures. From kitchen upgrades to complete structural overhauls — we handle it all.</p><a href="#contact" class="service-link">Enquire →</a></div>
+      </div>
+      <div class="service-card reveal delay-1">
+        <div class="service-img-wrap"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80" alt="Interior"/></div>
+        <div class="service-body"><span class="service-num">05</span><h3>Interior Finishing</h3><p>Plastering, tiling, painting, cabinetry, ceilings — meticulous detailing that transforms a shell into a home.</p><a href="#contact" class="service-link">Enquire →</a></div>
+      </div>
+      <div class="service-card reveal delay-2">
+        <div class="service-img-wrap"><img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=600&q=80" alt="PM"/></div>
+        <div class="service-body"><span class="service-num">06</span><h3>Project Management</h3><p>We manage subcontractors, timelines, procurement, and compliance — so you stay informed without the stress.</p><a href="#contact" class="service-link">Enquire →</a></div>
+      </div>
+    </div>
+    <!-- Admin-added services -->
+    <div id="dynamicServices" class="services-grid" style="margin-top:2rem;"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section projects">
+  <div class="container">
+    <p class="section-eyebrow text-center reveal">Our Portfolio</p>
+    <h2 class="section-title text-center reveal">Structures That Speak for Themselves</h2>
+    <div class="projects-filter reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="residential">Residential</button>
+      <button class="filter-btn" data-filter="commercial">Commercial</button>
+      <button class="filter-btn" data-filter="renovation">Renovation</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      <div class="project-card" data-category="residential">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700&q=80" alt="Luxury Villa – Karen"/>
+        <div class="project-info"><span class="project-cat">Residential</span><h3>Luxury Villa – Karen</h3><p>6-bedroom villa with pool and landscaped garden. Delivered 3 weeks ahead of schedule.</p></div>
+      </div>
+      <div class="project-card" data-category="commercial">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80" alt="Office Block – Westlands"/>
+        <div class="project-info"><span class="project-cat">Commercial</span><h3>Office Block – Westlands</h3><p>8-storey commercial building with Grade A finishes and smart energy systems.</p></div>
+      </div>
+      <div class="project-card" data-category="renovation">
+        <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80" alt="Full Renovation – Kileleshwa"/>
+        <div class="project-info"><span class="project-cat">Renovation</span><h3>Full Renovation – Kileleshwa</h3><p>Complete interior overhaul of a 1990s apartment block into modern luxury units.</p></div>
+      </div>
+      <div class="project-card" data-category="residential">
+        <img src="https://images.unsplash.com/photo-1567496898669-ee935f5f647a?w=700&q=80" alt="Townhouse – Syokimau"/>
+        <div class="project-info"><span class="project-cat">Residential</span><h3>Townhouse Complex – Syokimau</h3><p>24-unit townhouse development completed on budget for a real estate developer.</p></div>
+      </div>
+      <div class="project-card" data-category="commercial">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80" alt="Retail Mall – Thika Road"/>
+        <div class="project-info"><span class="project-cat">Commercial</span><h3>Retail Mall – Thika Road</h3><p>15,000 sq.ft shopping complex with parking, food court, and anchor store fit-out.</p></div>
+      </div>
+      <div class="project-card" data-category="renovation">
+        <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?w=700&q=80" alt="Heritage Restoration – CBD"/>
+        <div class="project-info"><span class="project-cat">Renovation</span><h3>Heritage Restoration – CBD</h3><p>Careful restoration of a colonial-era building preserving original facade character.</p></div>
+      </div>
+    </div>
+    <div id="dynamicProjects" class="projects-grid" style="margin-top:1.5rem;"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section gallery">
+  <div class="container">
+    <p class="section-eyebrow text-center reveal">Photo Gallery</p>
+    <h2 class="section-title text-center reveal">Built With Our Own Hands</h2>
+    <p class="section-lead text-center reveal">Browse photos from our active sites and completed projects across Kenya.</p>
+    <div class="gallery-filter reveal">
+      <button class="filter-btn active" data-gfilter="all">All</button>
+      <button class="filter-btn" data-gfilter="site">On Site</button>
+      <button class="filter-btn" data-gfilter="completed">Completed</button>
+      <button class="filter-btn" data-gfilter="team">Our Team</button>
+    </div>
+    <div class="gallery-grid" id="galleryGrid">
+      <div class="gallery-item" data-gcategory="completed" onclick="openLightbox(this)" data-caption="Luxury Villa – Karen, Nairobi">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Villa Karen"/>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item" data-gcategory="site" onclick="openLightbox(this)" data-caption="Foundation work – Westlands project">
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Foundation"/>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item" data-gcategory="site" onclick="openLightbox(this)" data-caption="Structural steelwork – Thika Road mall">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="Steelwork"/>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item" data-gcategory="completed" onclick="openLightbox(this)" data-caption="Interior finishing – Kileleshwa apartments">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=600&q=80" alt="Interior"/>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item" data-gcategory="team" onclick="openLightbox(this)" data-caption="Our engineering team on site review">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=600&q=80" alt="Team"/>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item" data-gcategory="completed" onclick="openLightbox(this)" data-caption="Completed townhouse – Syokimau">
+        <img src="https://images.unsplash.com/photo-1567496898669-ee935f5f647a?w=600&q=80" alt="Townhouse"/>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item" data-gcategory="site" onclick="openLightbox(this)" data-caption="Roofing works – residential project">
+        <img src="https://images.unsplash.com/photo-1574359411659-15573a27fd0c?w=600&q=80" alt="Roofing"/>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item" data-gcategory="completed" onclick="openLightbox(this)" data-caption="Commercial office block – Westlands">
+        <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="Office"/>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+      <div class="gallery-item" data-gcategory="team" onclick="openLightbox(this)" data-caption="Eugene Etaya briefing the site team">
+        <img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=600&q=80" alt="Briefing"/>
+        <div class="gallery-overlay"><span>View</span></div>
+      </div>
+    </div>
+    <div id="dynamicGallery" class="gallery-grid" style="margin-top:1.5rem;"></div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section class="video-feature">
+  <div class="video-feature-inner">
+    <div class="video-embed-wrap">
+      <iframe src="https://www.youtube.com/embed/dSoFo7GPULI?rel=0&modestbranding=1"
+        title="Construction showcase" frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>
+    </div>
+    <div class="video-copy">
+      <p class="section-eyebrow">See It In Action</p>
+      <h2>The Art & Science of How We Build</h2>
+      <p>Every project we take on follows a disciplined process — from soil testing and structural calculations through to finishing touches. Watch how our team turns blueprints into buildings.</p>
+      <ul class="video-list">
+        <li>✔ Certified structural engineers on every project</li>
+        <li>✔ Real-time progress reporting to clients</li>
+        <li>✔ NCA-registered and fully insured</li>
+        <li>✔ Strict site safety protocols</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="section process">
+  <div class="container">
+    <p class="section-eyebrow text-center reveal">How We Work</p>
+    <h2 class="section-title text-center reveal">Your Project, Step by Step</h2>
+    <div class="process-timeline">
+      <div class="process-step reveal"><div class="step-dot"><span>1</span></div><div class="step-body"><h3>Initial Consultation</h3><p>We meet to understand your vision, goals, site, and budget. No jargon — just a frank conversation about what's possible.</p></div></div>
+      <div class="process-step reveal delay-1"><div class="step-dot"><span>2</span></div><div class="step-body"><h3>Design & Planning</h3><p>Our architects and engineers produce detailed drawings, BOQs, and a realistic project timeline for your approval.</p></div></div>
+      <div class="process-step reveal delay-2"><div class="step-dot"><span>3</span></div><div class="step-body"><h3>Approvals & Permits</h3><p>We handle all county approvals, NCA registration, and NEMA requirements — so you don't have to chase bureaucracy.</p></div></div>
+      <div class="process-step reveal"><div class="step-dot"><span>4</span></div><div class="step-body"><h3>Construction Phase</h3><p>Our crews break ground. You receive weekly photo reports, site visits are always welcome, and our PM is reachable 24/7.</p></div></div>
+      <div class="process-step reveal delay-1"><div class="step-dot"><span>5</span></div><div class="step-body"><h3>Quality Inspection</h3><p>Before handover, every system — structural, electrical, plumbing, finishing — is inspected against specification.</p></div></div>
+      <div class="process-step reveal delay-2"><div class="step-dot"><span>6</span></div><div class="step-body"><h3>Handover & Aftercare</h3><p>We hand over your keys with full documentation, warranties, and a 12-month defects liability period.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" class="section team">
+  <div class="container">
+    <p class="section-eyebrow text-center reveal">Our People</p>
+    <h2 class="section-title text-center reveal">The Builders Behind Every Wall</h2>
+    <div class="team-grid" id="teamGrid">
+      <div class="team-card team-card--founder reveal">
+        <div class="team-img-wrap">
+          <img id="founderImg" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Eugene Etaya – Founder"/>
+          <div class="founder-badge">Founder</div>
+        </div>
+        <div class="team-info">
+          <h3 id="founderName">Eugene Etaya</h3>
+          <span id="founderRole">Founder & Managing Director</span>
+          <p id="founderBio">Civil Engineer and visionary entrepreneur with 15+ years delivering landmark projects across East Africa. Eugene founded Etayaworks on the belief that world-class construction is attainable for every Kenyan client. Registered with EBK.</p>
+          <div class="team-social">
+            <a href="#" id="founderLinkedIn" title="LinkedIn">in</a>
+            <a href="#" id="founderTwitter" title="Twitter">𝕏</a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card reveal delay-1">
+        <div class="team-img-wrap"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" alt="Amina Oduya"/></div>
+        <div class="team-info"><h3>Amina Oduya</h3><span>Lead Architect</span><p>BOArch (UoN), MSc Architecture (UCT). Specialises in sustainable residential design.</p></div>
+      </div>
+      <div class="team-card reveal delay-2">
+        <div class="team-img-wrap"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="James Kariuki"/></div>
+        <div class="team-info"><h3>James Kariuki</h3><span>Senior Site Manager</span><p>10 years on-site management, specialising in high-rise commercial and mixed-use projects.</p></div>
+      </div>
+      <div class="team-card reveal">
+        <div class="team-img-wrap"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" alt="Grace Wanjiku"/></div>
+        <div class="team-info"><h3>Grace Wanjiku</h3><span>Quantity Surveyor</span><p>MRICS-qualified, keeping every project on budget without compromising quality.</p></div>
+      </div>
+      <div class="team-card reveal delay-1">
+        <div class="team-img-wrap"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" alt="Brian Otieno"/></div>
+        <div class="team-info"><h3>Brian Otieno</h3><span>Structural Engineer</span><p>BSc Civil Engineering (JKUAT), specialising in reinforced concrete and steel structures.</p></div>
+      </div>
+    </div>
+    <!-- Admin-added team members -->
+    <div id="dynamicTeam" class="team-grid" style="margin-top:2rem;"></div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog" class="section blog">
+  <div class="container">
+    <p class="section-eyebrow text-center reveal">News & Insights</p>
+    <h2 class="section-title text-center reveal">From the Etayaworks Blog</h2>
+    <p class="section-lead text-center reveal">Construction tips, project updates, and industry insights from our team.</p>
+    <div class="blog-grid" id="blogGrid">
+      <article class="blog-card reveal">
+        <div class="blog-img-wrap"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&q=80" alt="Blog"/><span class="blog-tag">Construction Tips</span></div>
+        <div class="blog-body"><div class="blog-meta"><span>Eugene Etaya</span><span>Jan 15, 2024</span></div><h3>5 Things to Check Before Breaking Ground on Your New Home</h3><p>Before a single brick is laid, there are critical checks every homeowner should complete...</p><a href="#" class="blog-read-more">Read More →</a></div>
+      </article>
+      <article class="blog-card reveal delay-1">
+        <div class="blog-img-wrap"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" alt="Blog"/><span class="blog-tag">Project Update</span></div>
+        <div class="blog-body"><div class="blog-meta"><span>Amina Oduya</span><span>Feb 3, 2024</span></div><h3>Westlands Office Block: Topping Out Ceremony</h3><p>Our Westlands commercial project reached a major milestone this week as we completed the final floor slab...</p><a href="#" class="blog-read-more">Read More →</a></div>
+      </article>
+      <article class="blog-card reveal delay-2">
+        <div class="blog-img-wrap"><img src="https://images.unsplash.com/photo-1560472355-536de3962603?w=600&q=80" alt="Blog"/><span class="blog-tag">Industry</span></div>
+        <div class="blog-body"><div class="blog-meta"><span>James Kariuki</span><span>Mar 10, 2024</span></div><h3>Why Kenya's Construction Sector is Booming in 2024</h3><p>Infrastructure investment, diaspora remittances, and urban migration are driving unprecedented demand...</p><a href="#" class="blog-read-more">Read More →</a></div>
+      </article>
+    </div>
+    <div id="dynamicBlog" class="blog-grid" style="margin-top:2rem;"></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section testimonials">
+  <div class="container">
+    <p class="section-eyebrow text-center reveal">Client Stories</p>
+    <h2 class="section-title text-center reveal">Built on Trust</h2>
+    <div class="testimonials-slider" id="testimonialsSlider">
+      <div class="testimonial-card active">
+        <div class="stars">★★★★★</div>
+        <p>"Etayaworks delivered our office block two weeks ahead of schedule and the quality of finish exceeded what we'd paid for. Eugene and his team are the real deal."</p>
+        <div class="t-author"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Peter"/><div><strong>Peter Mutua</strong><span>Director, Apex Properties Ltd</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"Building my dream home was stressful until I found Etayaworks. Their team handled everything — permits, contractors, finishing — and kept me updated at every step."</p>
+        <div class="t-author"><img src="https://images.unsplash.com/photo-1494790108755-2616b0e0b7c9?w=100&q=80" alt="Sarah"/><div><strong>Sarah Kimani</strong><span>Homeowner, Karen</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"They renovated our entire apartment block. The work was meticulous, the team was respectful of tenants still in occupation, and the cost came in under budget."</p>
+        <div class="t-author"><img src="https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=100&q=80" alt="Charles"/><div><strong>Charles Ochieng</strong><span>Landlord, Kileleshwa</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p>"From foundation to roof, Eugene was personally involved in our project. You can feel the difference when the founder cares about every detail."</p>
+        <div class="t-author"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80" alt="Mercy"/><div><strong>Mercy Njeri</strong><span>Private Client, Ruaka</span></div></div>
+      </div>
+    </div>
+    <div id="dynamicTestimonials"></div>
+    <div class="slider-controls">
+      <button class="slider-btn" onclick="slideTestimonials(-1)">‹</button>
+      <div class="slider-dots" id="sliderDots"></div>
+      <button class="slider-btn" onclick="slideTestimonials(1)">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section faq">
+  <div class="container faq-container">
+    <p class="section-eyebrow text-center reveal">Common Questions</p>
+    <h2 class="section-title text-center reveal">Frequently Asked Questions</h2>
+    <div class="faq-list reveal" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q">How do I get a cost estimate for my project? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Contact us via the form below or call 0758 913 245. We offer free initial consultations and will prepare a preliminary Bill of Quantities (BOQ) based on your brief, site, and budget range — at no charge.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How long does it take to build a 3-bedroom house? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>A standard 3-bedroom house typically takes 6–9 months from breaking ground to handover, depending on design complexity, site conditions, and the availability of materials. We provide a detailed programme before construction begins.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Are you NCA registered? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes. Etayaworks Building Company is fully registered with the National Construction Authority (NCA) Kenya. Our engineers are also registered with the Engineers Board of Kenya (EBK). We carry full contractor's liability insurance.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you handle county building approvals? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Absolutely. We handle the full approvals process including architectural drawings submission, structural plan approval, NEMA compliance, and county government building permits on behalf of our clients.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What areas of Kenya do you operate in? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>We are headquartered in Nairobi and regularly work across Nairobi County, Kiambu, Machakos, Mombasa, and other regions. For large projects, we mobilise our team nationally.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do you offer a defects liability guarantee? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes. Every Etayaworks project comes with a 12-month Defects Liability Period (DLP) after handover. Any defects arising from workmanship or materials within this period are rectified at no additional cost.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I supply my own materials? <span class="faq-icon">+</span></button>
+        <div class="faq-a"><p>Yes, clients may supply certain materials. However, we recommend letting us procure from our vetted suppliers to ensure quality control, warranty coverage, and competitive pricing through our established trade relationships.</p></div>
+      </div>
+    </div>
+    <!-- Admin-added FAQ items -->
+    <div id="dynamicFaq" class="faq-list" style="max-width:800px;margin:1rem auto 0;display:flex;flex-direction:column;gap:.75rem;"></div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-bg"><img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400&q=60" alt="Construction site" id="ctaBgImg"/><div class="cta-overlay"></div></div>
+  <div class="cta-content">
+    <h2 id="ctaTitle">Ready to Break Ground?</h2>
+    <p id="ctaText">Tell us about your project and we'll give you a free, no-obligation consultation and cost estimate.</p>
+    <a href="#contact" class="btn btn-primary btn-large">Get a Free Quote</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <p class="section-eyebrow reveal">Get In Touch</p>
+      <h2 class="section-title reveal">Let's Build Something Great Together</h2>
+      <p class="reveal">Whether you have a full brief or just an idea on a napkin — reach out. We'll help you shape it into something real.</p>
+      <div class="contact-details">
+        <div class="contact-item reveal"><span class="contact-icon">📞</span><div><strong>Phone / WhatsApp</strong><a href="tel:+254758913245" id="contactPhone">0758 913 245</a></div></div>
+        <div class="contact-item reveal delay-1"><span class="contact-icon">📧</span><div><strong>Email</strong><a href="mailto:info@etayaworks.co.ke" id="contactEmail">info@etayaworks.co.ke</a></div></div>
+        <div class="contact-item reveal delay-2"><span class="contact-icon">📍</span><div><strong>Office</strong><span id="contactAddress">Nairobi, Kenya</span></div></div>
+        <div class="contact-item reveal"><span class="contact-icon">🕐</span><div><strong>Working Hours</strong><span id="contactHours">Mon – Sat: 7:00 AM – 6:00 PM</span></div></div>
+      </div>
+      <div class="social-links reveal">
+        <a href="#" id="socialFb" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" id="socialIg" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" id="socialLi" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+        <a href="https://wa.me/254758913245" id="socialWa" aria-label="WhatsApp" target="_blank"><svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+      </div>
+    </div>
+    <div class="contact-form-wrap reveal delay-1">
+      <form class="contact-form" id="contactForm">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="John" required/></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe" required/></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="you@example.com" required/></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+254 7XX XXX XXX"/></div>
+        <div class="form-group">
+          <label>Service Required</label>
+          <select>
+            <option value="">Select a service…</option>
+            <option>Residential Construction</option>
+            <option>Commercial Building</option>
+            <option>Renovation & Remodelling</option>
+            <option>Architectural Design</option>
+            <option>Interior Finishing</option>
+            <option>Project Management</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Tell Us About Your Project</label><textarea rows="5" placeholder="Location, size, timeline, budget range…" required></textarea></div>
+        <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+        <p class="form-note">We typically respond within 24 hours.</p>
+        <div class="form-success" id="formSuccess">✅ Thank you! We'll be in touch shortly.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <iframe id="mapEmbed" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255281.19036275234!2d36.70730315134993!3d-1.3028617836290428!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1172d84d49a7%3A0xf7cf0254b297924c!2sNairobi%2C%20Kenya!5e0!3m2!1sen!2ske!4v1700000000000!5m2!1sen!2ske"
+    width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#home" class="logo">
+        <span class="logo-mark" id="footerLogoMark">E</span>
+        <span class="logo-text" id="footerLogoText">TAYAWORKS</span>
+      </a>
+      <p id="footerDesc">Founded by Eugene Etaya. Bringing the best structures from paper to the ground. Building dreams for a better future.</p>
+    </div>
+    <div class="footer-links"><h4>Quick Links</h4><ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#team">Our Team</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul></div>
+    <div class="footer-services"><h4>Services</h4><ul>
+      <li>Residential Construction</li>
+      <li>Commercial Buildings</li>
+      <li>Architectural Design</li>
+      <li>Renovation & Remodelling</li>
+      <li>Interior Finishing</li>
+      <li>Project Management</li>
+    </ul></div>
+    <div class="footer-contact"><h4>Contact Us</h4>
+      <p><a href="tel:+254758913245" id="footerPhone">0758 913 245</a></p>
+      <p><a href="mailto:info@etayaworks.co.ke" id="footerEmail">info@etayaworks.co.ke</a></p>
+      <p id="footerAddress">Nairobi, Kenya</p>
+      <a href="https://wa.me/254758913245" id="footerWa" class="whatsapp-btn" target="_blank">💬 Chat on WhatsApp</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p id="footerCopyright">© 2024 Etayaworks Building Company. Founded by Eugene Etaya. All rights reserved. | NCA Registered</p>
+    <p style="margin-top:0.3rem;"><a href="#" onclick="openAdminModal();return false;" style="color:rgba(255,255,255,0.2);font-size:0.72rem;">Admin Login</a></p>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+<!-- ══════════════════════════════════
+     ADMIN PANEL
+══════════════════════════════════ -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-sidebar">
+    <div class="admin-sidebar-header">
+      <span class="logo-mark" style="width:32px;height:32px;font-size:1.1rem;" id="adminSidebarLogo">E</span>
+      <div>
+        <strong id="adminSidebarName">Eugene Etaya</strong>
+        <small>Administrator</small>
+      </div>
+    </div>
+    <nav class="admin-nav">
+      <button class="admin-nav-btn active" onclick="showAdminTab('dashboard')">📊 Dashboard</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('posts')">📝 Blog Posts</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('projects')">🏗️ Projects</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('gallery')">🖼️ Gallery</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('team')">👥 Team</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('services')">🔧 Services</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('testimonials')">💬 Testimonials</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('faq')">❓ FAQ</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('messages')">📬 Messages</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('appearance')">🎨 Appearance</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('content')">✏️ Site Content</button>
+      <button class="admin-nav-btn" onclick="showAdminTab('settings')">⚙️ Settings</button>
+    </nav>
+    <button class="admin-logout" onclick="adminLogout()">← Exit Admin</button>
+  </div>
+
+  <div class="admin-main">
+
+    <!-- DASHBOARD -->
+    <div class="admin-tab active" id="tab-dashboard">
+      <div class="admin-header"><h1>Dashboard</h1><p>Welcome back. Here's your site overview.</p></div>
+      <div class="admin-stats-row">
+        <div class="admin-stat-card"><div class="asc-icon">📝</div><div><strong id="statPosts">0</strong><span>Blog Posts</span></div></div>
+        <div class="admin-stat-card"><div class="asc-icon">🏗️</div><div><strong id="statProjects">0</strong><span>Projects Added</span></div></div>
+        <div class="admin-stat-card"><div class="asc-icon">🖼️</div><div><strong id="statGallery">0</strong><span>Gallery Images</span></div></div>
+        <div class="admin-stat-card"><div class="asc-icon">📬</div><div><strong id="statMessages">0</strong><span>Messages</span></div></div>
+        <div class="admin-stat-card"><div class="asc-icon">👥</div><div><strong id="statTeam">0</strong><span>Team Members</span></div></div>
+        <div class="admin-stat-card"><div class="asc-icon">💬</div><div><strong id="statTestimonials">0</strong><span>Testimonials</span></div></div>
+      </div>
+      <div class="admin-card">
+        <h3>Quick Actions</h3>
+        <div class="quick-actions">
+          <button class="btn btn-primary" onclick="showAdminTab('posts');openPostForm()">+ New Blog Post</button>
+          <button class="btn btn-primary" onclick="showAdminTab('projects');openProjectForm()">+ New Project</button>
+          <button class="btn btn-primary" onclick="showAdminTab('gallery');openGalleryForm()">+ Add Gallery Image</button>
+          <button class="btn btn-primary" onclick="showAdminTab('team');openTeamForm()">+ Add Team Member</button>
+          <button class="btn btn-primary" onclick="showAdminTab('messages')">View Messages</button>
+          <button class="btn btn-primary" onclick="showAdminTab('appearance')">Edit Branding</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>Recent Blog Posts</h3>
+        <div id="recentPosts"><p class="admin-empty">No posts yet.</p></div>
+      </div>
+    </div>
+
+    <!-- BLOG POSTS TAB -->
+    <div class="admin-tab" id="tab-posts">
+      <div class="admin-header"><h1>Blog Posts</h1><button class="btn btn-primary" onclick="openPostForm()">+ New Post</button></div>
+      <div class="admin-card admin-form-card" id="postFormCard" style="display:none;">
+        <h3 id="postFormTitle">New Blog Post</h3>
+        <div class="form-group"><label>Post Title</label><input type="text" id="pTitle" placeholder="Enter post title…"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Author</label><input type="text" id="pAuthor" value="Eugene Etaya"/></div>
+          <div class="form-group"><label>Category</label>
+            <select id="pCategory">
+              <option>Construction Tips</option>
+              <option>Project Update</option>
+              <option>Industry</option>
+              <option>Company News</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group"><label>Cover Image URL</label><input type="text" id="pImage" placeholder="https://…"/></div>
+        <div class="form-group"><label>Or Upload Image</label><input type="file" id="pImageFile" accept="image/*" onchange="previewImage(this,'pPreviewImg','pImagePreview')"/></div>
+        <div id="pImagePreview" style="margin-bottom:1rem;display:none;"><img id="pPreviewImg" style="max-height:160px;border-radius:6px;" alt="preview"/></div>
+        <div class="form-group"><label>Excerpt / Summary</label><textarea id="pExcerpt" rows="2" placeholder="Short summary shown on the blog card…"></textarea></div>
+        <div class="form-group"><label>Full Content</label><textarea id="pContent" rows="8" placeholder="Write the full blog post content here…"></textarea></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="savePost()">Save Post</button>
+          <button class="btn btn-ghost-dark" onclick="cancelPostForm()">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-card"><div id="postsList"><p class="admin-empty">No posts yet. Click "+ New Post" to create one.</p></div></div>
+    </div>
+
+    <!-- PROJECTS TAB -->
+    <div class="admin-tab" id="tab-projects">
+      <div class="admin-header"><h1>Projects</h1><button class="btn btn-primary" onclick="openProjectForm()">+ New Project</button></div>
+      <div class="admin-card admin-form-card" id="projectFormCard" style="display:none;">
+        <h3 id="projectFormTitle">Add New Project</h3>
+        <div class="form-group"><label>Project Title</label><input type="text" id="prTitle" placeholder="e.g. 5-Bedroom Villa – Runda"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Category</label>
+            <select id="prCategory">
+              <option value="residential">Residential</option>
+              <option value="commercial">Commercial</option>
+              <option value="renovation">Renovation</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Location</label><input type="text" id="prLocation" placeholder="e.g. Karen, Nairobi"/></div>
+        </div>
+        <div class="form-group"><label>Image URL</label><input type="text" id="prImage" placeholder="https://…"/></div>
+        <div class="form-group"><label>Or Upload Image</label><input type="file" id="prImageFile" accept="image/*" onchange="previewImage(this,'prPreviewImg','prImagePreview')"/></div>
+        <div id="prImagePreview" style="margin-bottom:1rem;display:none;"><img id="prPreviewImg" style="max-height:160px;border-radius:6px;" alt="preview"/></div>
+        <div class="form-group"><label>Description</label><textarea id="prDesc" rows="3" placeholder="Brief description of the project…"></textarea></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="saveProject()">Save Project</button>
+          <button class="btn btn-ghost-dark" onclick="cancelProjectForm()">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-card"><div id="projectsList"><p class="admin-empty">No admin-added projects yet.</p></div></div>
+    </div>
+
+    <!-- GALLERY TAB -->
+    <div class="admin-tab" id="tab-gallery">
+      <div class="admin-header"><h1>Gallery</h1><button class="btn btn-primary" onclick="openGalleryForm()">+ Add Image</button></div>
+      <div class="admin-card admin-form-card" id="galleryFormCard" style="display:none;">
+        <h3>Add Gallery Image</h3>
+        <div class="form-group"><label>Image URL</label><input type="text" id="gImgUrl" placeholder="https://…"/></div>
+        <div class="form-group"><label>Or Upload Image</label><input type="file" id="gImgFile" accept="image/*" onchange="previewImage(this,'gPreviewImg','gImgPreview')"/></div>
+        <div id="gImgPreview" style="margin-bottom:1rem;display:none;"><img id="gPreviewImg" style="max-height:160px;border-radius:6px;" alt="preview"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>Caption</label><input type="text" id="gCaption" placeholder="e.g. Foundation works – Karen"/></div>
+          <div class="form-group"><label>Category</label>
+            <select id="gCategory">
+              <option value="completed">Completed</option>
+              <option value="site">On Site</option>
+              <option value="team">Our Team</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="saveGalleryImage()">Add to Gallery</button>
+          <button class="btn btn-ghost-dark" onclick="cancelGalleryForm()">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-card"><div class="admin-gallery-grid" id="adminGalleryList"><p class="admin-empty">No admin-added images yet.</p></div></div>
+    </div>
+
+    <!-- TEAM TAB -->
+    <div class="admin-tab" id="tab-team">
+      <div class="admin-header"><h1>Team Members</h1><button class="btn btn-primary" onclick="openTeamForm()">+ Add Member</button></div>
+      <div class="admin-card admin-form-card" id="teamFormCard" style="display:none;">
+        <h3 id="teamFormTitle">Add Team Member</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="tmName" placeholder="e.g. Jane Mwangi"/></div>
+          <div class="form-group"><label>Role / Title</label><input type="text" id="tmRole" placeholder="e.g. Civil Engineer"/></div>
+        </div>
+        <div class="form-group"><label>Photo URL</label><input type="text" id="tmPhoto" placeholder="https://…"/></div>
+        <div class="form-group"><label>Or Upload Photo</label><input type="file" id="tmPhotoFile" accept="image/*" onchange="previewImage(this,'tmPreviewImg','tmPhotoPreview')"/></div>
+        <div id="tmPhotoPreview" style="margin-bottom:1rem;display:none;"><img id="tmPreviewImg" style="max-height:160px;border-radius:6px;" alt="preview"/></div>
+        <div class="form-group"><label>Bio</label><textarea id="tmBio" rows="3" placeholder="Short bio…"></textarea></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="saveTeamMember()">Save Member</button>
+          <button class="btn btn-ghost-dark" onclick="cancelTeamForm()">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3>Edit Founder Profile</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Founder Name</label><input type="text" id="founderNameEdit" placeholder="Eugene Etaya"/></div>
+          <div class="form-group"><label>Role</label><input type="text" id="founderRoleEdit" placeholder="Founder & Managing Director"/></div>
+        </div>
+        <div class="form-group"><label>Bio</label><textarea id="founderBioEdit" rows="4"></textarea></div>
+        <div class="form-group"><label>Photo URL</label><input type="text" id="founderPhotoEdit" placeholder="https://…"/></div>
+        <div class="form-group"><label>Or Upload Photo</label><input type="file" id="founderPhotoFile" accept="image/*" onchange="previewImage(this,'founderPreviewImg','founderPhotoPreview')"/></div>
+        <div id="founderPhotoPreview" style="margin-bottom:1rem;display:none;"><img id="founderPreviewImg" style="max-height:160px;border-radius:6px;border-radius:50%;width:120px;height:120px;object-fit:cover;" alt="preview"/></div>
+        <div class="form-row">
+          <div class="form-group"><label>LinkedIn URL</label><input type="url" id="founderLiEdit" placeholder="https://linkedin.com/in/…"/></div>
+          <div class="form-group"><label>Twitter/X URL</label><input type="url" id="founderTwEdit" placeholder="https://x.com/…"/></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveFounderProfile()">Save Founder Profile</button>
+      </div>
+      <div class="admin-card"><div id="teamList"><p class="admin-empty">No additional team members added yet.</p></div></div>
+    </div>
+
+    <!-- SERVICES TAB -->
+    <div class="admin-tab" id="tab-services">
+      <div class="admin-header"><h1>Services</h1><button class="btn btn-primary" onclick="openServiceForm()">+ Add Service</button></div>
+      <div class="admin-card admin-form-card" id="serviceFormCard" style="display:none;">
+        <h3>Add New Service</h3>
+        <div class="form-group"><label>Service Title</label><input type="text" id="svTitle" placeholder="e.g. Landscaping"/></div>
+        <div class="form-group"><label>Description</label><textarea id="svDesc" rows="3" placeholder="Describe the service…"></textarea></div>
+        <div class="form-group"><label>Image URL</label><input type="text" id="svImage" placeholder="https://…"/></div>
+        <div class="form-group"><label>Or Upload Image</label><input type="file" id="svImageFile" accept="image/*" onchange="previewImage(this,'svPreviewImg','svImagePreview')"/></div>
+        <div id="svImagePreview" style="margin-bottom:1rem;display:none;"><img id="svPreviewImg" style="max-height:160px;border-radius:6px;" alt="preview"/></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="saveService()">Save Service</button>
+          <button class="btn btn-ghost-dark" onclick="cancelServiceForm()">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-card"><div id="servicesList"><p class="admin-empty">No additional services added yet.</p></div></div>
+    </div>
+
+    <!-- TESTIMONIALS TAB -->
+    <div class="admin-tab" id="tab-testimonials">
+      <div class="admin-header"><h1>Testimonials</h1><button class="btn btn-primary" onclick="openTestimonialForm()">+ Add Testimonial</button></div>
+      <div class="admin-card admin-form-card" id="testimonialFormCard" style="display:none;">
+        <h3>Add Testimonial</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Client Name</label><input type="text" id="tsName" placeholder="e.g. John Doe"/></div>
+          <div class="form-group"><label>Role / Company</label><input type="text" id="tsRole" placeholder="e.g. CEO, XYZ Ltd"/></div>
+        </div>
+        <div class="form-group"><label>Testimonial Text</label><textarea id="tsText" rows="4" placeholder="What did they say?"></textarea></div>
+        <div class="form-group"><label>Rating (1–5)</label>
+          <select id="tsRating">
+            <option value="5">⭐⭐⭐⭐⭐ — 5 stars</option>
+            <option value="4">⭐⭐⭐⭐ — 4 stars</option>
+            <option value="3">⭐⭐⭐ — 3 stars</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Photo URL</label><input type="text" id="tsPhoto" placeholder="https://…"/></div>
+        <div class="form-group"><label>Or Upload Photo</label><input type="file" id="tsPhotoFile" accept="image/*" onchange="previewImage(this,'tsPreviewImg','tsPhotoPreview')"/></div>
+        <div id="tsPhotoPreview" style="margin-bottom:1rem;display:none;"><img id="tsPreviewImg" style="max-height:100px;border-radius:50%;width:80px;height:80px;object-fit:cover;" alt="preview"/></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="saveTestimonial()">Save Testimonial</button>
+          <button class="btn btn-ghost-dark" onclick="cancelTestimonialForm()">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-card"><div id="testimonialsList"><p class="admin-empty">No admin-added testimonials yet.</p></div></div>
+    </div>
+
+    <!-- FAQ TAB -->
+    <div class="admin-tab" id="tab-faq">
+      <div class="admin-header"><h1>FAQ</h1><button class="btn btn-primary" onclick="openFaqForm()">+ Add FAQ</button></div>
+      <div class="admin-card admin-form-card" id="faqFormCard" style="display:none;">
+        <h3>Add FAQ Item</h3>
+        <div class="form-group"><label>Question</label><input type="text" id="fqQuestion" placeholder="e.g. Do you offer payment plans?"/></div>
+        <div class="form-group"><label>Answer</label><textarea id="fqAnswer" rows="4" placeholder="Detailed answer…"></textarea></div>
+        <div class="form-actions">
+          <button class="btn btn-primary" onclick="saveFaqItem()">Save FAQ</button>
+          <button class="btn btn-ghost-dark" onclick="cancelFaqForm()">Cancel</button>
+        </div>
+      </div>
+      <div class="admin-card"><div id="faqAdminList"><p class="admin-empty">No additional FAQ items added yet.</p></div></div>
+    </div>
+
+    <!-- MESSAGES TAB -->
+    <div class="admin-tab" id="tab-messages">
+      <div class="admin-header"><h1>Contact Messages</h1><button class="btn btn-ghost-dark" onclick="clearMessages()" style="font-size:.8rem;padding:.5rem 1rem;">Clear All</button></div>
+      <div class="admin-card"><div id="messagesList"><p class="admin-empty">No messages yet. Messages submitted via the contact form will appear here.</p></div></div>
+    </div>
+
+    <!-- APPEARANCE TAB -->
+    <div class="admin-tab" id="tab-appearance">
+      <div class="admin-header"><h1>Appearance & Branding</h1></div>
+
+      <!-- LOGO -->
+      <div class="admin-card">
+        <h3>🏷️ Logo & Brand Name</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Logo Letter / Icon</label>
+            <input type="text" id="logoLetter" placeholder="E" maxlength="3"/>
+          </div>
+          <div class="form-group">
+            <label>Brand Name (after letter)</label>
+            <input type="text" id="logoName" placeholder="TAYAWORKS"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Upload Logo Image (replaces letter)</label>
+          <input type="file" id="logoImageFile" accept="image/*" onchange="previewImage(this,'logoPreviewImg','logoImgPreview')"/>
+          <small style="color:var(--grey);font-size:.78rem;margin-top:.3rem;display:block;">If uploaded, the logo image will appear in the nav instead of the letter mark.</small>
+        </div>
+        <div id="logoImgPreview" style="margin-bottom:1rem;display:none;"><img id="logoPreviewImg" style="max-height:60px;border-radius:6px;" alt="Logo preview"/></div>
+        <button class="btn btn-primary" onclick="saveLogo()">Save Logo</button>
+      </div>
+
+      <!-- COLOURS -->
+      <div class="admin-card">
+        <h3>🎨 Brand Colours</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Accent Colour (buttons, highlights)</label><input type="color" id="colAccent" value="#E8A020" style="height:44px;padding:.2rem;"/></div>
+          <div class="form-group"><label>Dark Background</label><input type="color" id="colDark" value="#0D0D0D" style="height:44px;padding:.2rem;"/></div>
+          <div class="form-group"><label>Hero Gradient Start</label><input type="color" id="colHero1" value="#0D0D0D" style="height:44px;padding:.2rem;"/></div>
+          <div class="form-group"><label>Hero Gradient End</label><input type="color" id="colHero2" value="#1A2A3A" style="height:44px;padding:.2rem;"/></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveColours()">Apply Colours</button>
+      </div>
+
+      <!-- HERO BG IMAGE -->
+      <div class="admin-card">
+        <h3>🖼️ Hero Background Image</h3>
+        <div class="form-group"><label>Image URL</label><input type="text" id="heroBgUrl" placeholder="https://…"/></div>
+        <div class="form-group"><label>Or Upload Image</label><input type="file" id="heroBgFile" accept="image/*" onchange="previewImage(this,'heroBgPreviewImg','heroBgPreview')"/></div>
+        <div id="heroBgPreview" style="margin-bottom:1rem;display:none;"><img id="heroBgPreviewImg" style="max-height:160px;border-radius:6px;width:100%;object-fit:cover;" alt="preview"/></div>
+        <button class="btn btn-primary" onclick="saveHeroBg()">Set Hero Background</button>
+      </div>
+
+      <!-- FAVICON -->
+      <div class="admin-card">
+        <h3>🌐 Browser Tab Icon (Favicon)</h3>
+        <div class="form-group">
+          <label>Upload Favicon (PNG/ICO, 32×32 recommended)</label>
+          <input type="file" id="faviconFile" accept="image/*" onchange="saveFavicon(this)"/>
+        </div>
+        <p style="font-size:.82rem;color:var(--grey);">Changes apply immediately to this tab.</p>
+      </div>
+    </div>
+
+    <!-- SITE CONTENT TAB -->
+    <div class="admin-tab" id="tab-content">
+      <div class="admin-header"><h1>Site Content</h1></div>
+
+      <div class="admin-card">
+        <h3>🏠 Hero Section</h3>
+        <div class="form-group"><label>Eyebrow Text</label><input type="text" id="cHeroEyebrow" placeholder="Est. Nairobi · Kenya · Founded by Eugene Etaya"/></div>
+        <div class="form-group"><label>Hero Title (line 1)</label><input type="text" id="cHeroLine1" placeholder="From Paper"/></div>
+        <div class="form-group"><label>Hero Title (line 2 – accent)</label><input type="text" id="cHeroLine2" placeholder="To Ground."/></div>
+        <div class="form-group"><label>Hero Sub Text</label><textarea id="cHeroSub" rows="3"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Stat 1 Value</label><input type="text" id="cStat1" placeholder="120+"/></div>
+          <div class="form-group"><label>Stat 1 Label</label><input type="text" id="cStat1l" placeholder="Projects Built"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Stat 2 Value</label><input type="text" id="cStat2" placeholder="12"/></div>
+          <div class="form-group"><label>Stat 2 Label</label><input type="text" id="cStat2l" placeholder="Years Experience"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Stat 3 Value</label><input type="text" id="cStat3" placeholder="98%"/></div>
+          <div class="form-group"><label>Stat 3 Label</label><input type="text" id="cStat3l" placeholder="Client Satisfaction"/></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Stat 4 Value</label><input type="text" id="cStat4" placeholder="50+"/></div>
+          <div class="form-group"><label>Stat 4 Label</label><input type="text" id="cStat4l" placeholder="Skilled Professionals"/></div>
+        </div>
+        <button class="btn btn-primary" onclick="saveHeroContent()">Save Hero Content</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>ℹ️ About Section</h3>
+        <div class="form-group"><label>About Title</label><input type="text" id="cAboutTitle"/></div>
+        <div class="form-group"><label>Paragraph 1</label><textarea id="cAboutP1" rows="4"></textarea></div>
+        <div class="form-group"><label>Paragraph 2</label><textarea id="cAboutP2" rows="4"></textarea></div>
+        <div class="form-group"><label>Vision Quote</label><textarea id="cVision" rows="3"></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Badge Number</label><input type="text" id="cBadgeNum" placeholder="12"/></div>
+          <div class="form-group"><label>Badge Text</label><input type="text" id="cBadgeTxt" placeholder="Years of Excellence"/></div>
+        </div>
+        <div class="form-group"><label>About Main Image URL</label><input type="text" id="cAboutMainImg" placeholder="https://…"/></div>
+        <div class="form-group"><label>Upload Main Image</label><input type="file" id="cAboutMainFile" accept="image/*" onchange="previewImage(this,'cAboutMainPrev','cAboutMainPrevWrap')"/></div>
+        <div id="cAboutMainPrevWrap" style="display:none;margin-bottom:1rem;"><img id="cAboutMainPrev" style="max-height:120px;border-radius:6px;" alt="preview"/></div>
+        <button class="btn btn-primary" onclick="saveAboutContent()">Save About Content</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>📣 CTA Banner</h3>
+        <div class="form-group"><label>CTA Title</label><input type="text" id="cCtaTitle" placeholder="Ready to Break Ground?"/></div>
+        <div class="form-group"><label>CTA Text</label><textarea id="cCtaText" rows="2"></textarea></div>
+        <div class="form-group"><label>CTA Background Image URL</label><input type="text" id="cCtaBg" placeholder="https://…"/></div>
+        <div class="form-group"><label>Upload CTA Background</label><input type="file" id="cCtaBgFile" accept="image/*" onchange="previewImage(this,'cCtaBgPrev','cCtaBgPrevWrap')"/></div>
+        <div id="cCtaBgPrevWrap" style="display:none;margin-bottom:1rem;"><img id="cCtaBgPrev" style="max-height:100px;border-radius:6px;width:100%;object-fit:cover;" alt="preview"/></div>
+        <button class="btn btn-primary" onclick="saveCtaContent()">Save CTA</button>
+      </div>
+
+      <div class="admin-card">
+        <h3>🗺️ Map Embed</h3>
+        <div class="form-group">
+          <label>Google Maps Embed URL</label>
+          <textarea id="cMapUrl" rows="3" placeholder="Paste full Google Maps embed src URL here…"></textarea>
+          <small style="color:var(--grey);font-size:.78rem;margin-top:.4rem;display:block;">In Google Maps → Share → Embed a map → copy the src="" URL only.</small>
+        </div>
+        <button class="btn btn-primary" onclick="saveMapEmbed()">Update Map</button>
+      </div>
+    </div>
+
+    <!-- SETTINGS TAB -->
+    <div class="admin-tab" id="tab-settings">
+      <div class="admin-header"><h1>Settings</h1></div>
+      <div class="admin-card">
+        <h3>🔐 Change Password</h3>
+        <div class="form-group"><label>Current Password</label><input type="password" id="sCurrPass" placeholder="••••••••"/></div>
+        <div class="form-group"><label>New Password</label><input type="password" id="sNewPass" placeholder="••••••••"/></div>
+        <div class="form-group"><label>Confirm New Password</label><input type="password" id="sConfPass" placeholder="••••••••"/></div>
+        <button class="btn btn-primary" onclick="changePassword()">Update Password</button>
+        <div id="passMsg" style="margin-top:.75rem;font-size:.85rem;"></div>
+      </div>
+      <div class="admin-card">
+        <h3>📞 Contact Information</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Phone Number</label><input type="tel" id="sPhone" placeholder="0758 913 245"/></div>
+          <div class="form-group"><label>WhatsApp Number (with country code)</label><input type="tel" id="sWa" placeholder="254758913245"/></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="sEmail" placeholder="info@etayaworks.co.ke"/></div>
+        <div class="form-group"><label>Address</label><input type="text" id="sAddress" placeholder="Nairobi, Kenya"/></div>
+        <div class="form-group"><label>Working Hours</label><input type="text" id="sHours" placeholder="Mon – Sat: 7:00 AM – 6:00 PM"/></div>
+        <button class="btn btn-primary" onclick="saveContactInfo()">Save Contact Info</button>
+        <div id="contactInfoMsg" style="margin-top:.75rem;font-size:.85rem;color:#2e7d32;"></div>
+      </div>
+      <div class="admin-card">
+        <h3>🔗 Social Media Links</h3>
+        <div class="form-group"><label>Facebook URL</label><input type="url" id="sFb" placeholder="https://facebook.com/…"/></div>
+        <div class="form-group"><label>Instagram URL</label><input type="url" id="sIg" placeholder="https://instagram.com/…"/></div>
+        <div class="form-group"><label>LinkedIn URL</label><input type="url" id="sLi" placeholder="https://linkedin.com/in/…"/></div>
+        <button class="btn btn-primary" onclick="saveSocialLinks()">Save Social Links</button>
+        <div id="socialMsg" style="margin-top:.75rem;font-size:.85rem;color:#2e7d32;"></div>
+      </div>
+      <div class="admin-card">
+        <h3>🗑️ Data Management</h3>
+        <p style="color:var(--grey);font-size:.9rem;margin-bottom:1rem;">All posts, projects, and gallery images are stored in your browser's localStorage. Clearing your browser data will remove them.</p>
+        <button class="btn" style="background:#ef4444;color:#fff;" onclick="clearAllData()">Clear All Content Data</button>
+      </div>
+    </div>
+
+  </div><!-- /admin-main -->
+</div><!-- /admin-panel -->
+
+<script src="js/main.js"></script>
+</body>
+</html>
